@@ -1,0 +1,57 @@
+{{- if .IsHome -}}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ .Site.Params.author }}",
+    "url": "{{ .Site.BaseURL }}",
+    {{- with .Site.Params.images }}
+    "image": "{{ index . 0 | absURL }}",
+    {{- end }}
+    "sameAs": [
+      {{ $socials := .Site.Params.social }}
+      {{ $len := len $socials }}
+      {{ range $i, $social := $socials }}
+        "{{ . }}"{{ if lt (add $i 1) $len }},{{ end }}
+      {{ end }}
+    ]
+}
+</script>
+{{- else if .IsPage -}}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "{{ .Permalink }}"
+    },
+    "headline": "{{ .Title }}",
+    {{- with .Params.images }}
+    "image": [
+      {{ $len := len . }}
+      {{ range $i, $image := . }}
+        "{{ . | absURL }}"{{ if lt (add $i 1) $len }},{{ end }}
+      {{ end }}
+     ],
+    {{- end }}
+    "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+    "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
+    "author": {
+        "@type": "Person",
+        "name": "{{ .Site.Params.author }}"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "{{ .Site.Title }}",
+        "logo": {
+            "@type": "ImageObject",
+            {{- with .Site.Params.logo }}
+            "url": "{{ . | absURL }}"
+            {{- end }}
+        }
+    },
+    "description": "{{ .Description | default (.Summary | plainify) | default .Site.Params.description }}"
+}
+</script>
+{{- end -}}

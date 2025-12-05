@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+    
+    {{ $description := .Description | default (.Summary | plainify) | default .Site.Params.description }}
+    <meta name="description" content="{{ $description }}">
+    {{ with .Keywords }}<meta name="keywords" content="{{ delimit .Keywords ", " }}">{{ end }}
+    {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
+
+    {{ hugo.Generator }}
+
+    <link rel="canonical" href="{{ .Permalink }}">
+
+    {{ partial "seo/opengraph.html" . }}
+    {{ partial "seo/twitter.html" . }}
+    {{ partial "seo/schema.html" . }}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v={{ now.Unix }}">
+</head>
+<body class="{{ .Params.body_class }}">
+    <div class="background-slideshow">
+        <img src="/images/slideshow/1.webp" id="static-first-image" class="active">
+    </div>
+
+    <div id="overlay" class="overlay">
+        <div id="overlay-header" {{ if .Site.Params.enableDragAndDrop }}class="draggable"{{ end }}></div>
+        <div class="content">
+            {{ if .IsHome }}
+            <div class="image-with-title">
+              <img src="/images/eppsign.jpg" alt="Wolfgang & Burcu" class="profile-single-image">
+              <div class="title-overlay-box">
+                <h1><a href="/wolfgang.eppenschwandtner">Wolfgang</a> & Burcu</h1>
+                <h1><a href="https://www.linkedin.com/in/martin-eppenschwandtner-8987b865/">Martin</a> & Mariella</h1>
+              </div>
+            </div>
+            {{ else }}
+            {{ block "main" . }}{{ end }}
+            {{ end }}
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+    {{ if .Site.Params.enableDragAndDrop }}
+    <script src="/js/script-dragdrop.js"></script>
+    {{ end }}
+</body>
+</html>

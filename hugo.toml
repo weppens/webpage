@@ -1,0 +1,23 @@
+baseURL = "https://www.eppenschwandtner.eu/"
+languageCode = "en-us"
+title = "Eppenschwandtner"
+relativeURLs = true
+
+[params]
+  enableDragAndDrop = false
+  author = "Wolfgang Eppenschwandtner"
+  description = "The website of the Eppenschwandtner family, with personal profiles."
+  images = ["/images/wolfgang.eppenschwandtner.webp"] # Default image for social sharing
+  logo = "/images/eppsign.jpg" # Logo for schema markup
+
+  social = [
+   "https://www.linkedin.com/in/weppens/",
+    "https://www.linkedin.com/in/martin-eppenschwandtner-8987b865/"
+    
+  ]
+
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
